@@ -1,13 +1,10 @@
-# Deine bestehenden Libs laden
-@import 'EXT:t3cmspro/Configuration/TypoScript/100_lib.md5.typoscript'
-@import 'EXT:t3cmspro/Configuration/TypoScript/110_lib.dynamicContent.typoscript'
-@import 'EXT:t3cmspro/Configuration/TypoScript/200_content.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/setup.typoscript'
 
 # Define breadcrumb
 lib.breadcrumb = HMENU
 lib.breadcrumb {
     special = rootline
-    special.range = 1|-1
+    special.range = 0|-1
     includeNotInMenu = 1
     wrap = <ul class="breadcrumb-list">|</ul>
     1 = TMENU
