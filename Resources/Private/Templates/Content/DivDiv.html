@@ -1,0 +1,28 @@
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en"
+     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+     xmlns:flux="http://typo3.org/ns/FluidTYPO3/Flux/ViewHelpers">
+
+    <f:layout name="Content"/>
+
+    <f:section name="Configuration">
+        <flux:form id="divDiv" options="{group: 'Layout-Elements'}" label="Container Wrapper">
+            <flux:form.sheet name="cssClassesSheet" label="CSS Klassen">
+                <flux:field.input name="settings.rowClass" label="Klasse für äußeres DIV" default="bg-gray-100 p-4" />
+                <flux:field.input name="settings.col1Class" label="Klasse für inneres DIV" default="shadow-lg rounded-xl" />
+            </flux:form.sheet>
+            <flux:grid>
+                <flux:grid.row>
+                    <flux:grid.column name="main" label="Inhalt" colPos="0" />
+                </flux:grid.row>
+            </flux:grid>
+        </flux:form>
+    </f:section>
+
+    <f:section name="Main">
+        <div class="{settings.rowClass}">
+            <div class="{settings.col1Class}">
+                <flux:content.render area="main" />
+            </div>
+        </div>
+    </f:section>
+</div>

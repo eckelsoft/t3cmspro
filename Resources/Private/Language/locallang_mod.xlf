@@ -7,7 +7,43 @@
 				<source>T3cmspro</source>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr">
-				<source>Configuration for T3cmspro</source>
+				<source>Configuration for T3cmspro theme settings</source>
+			</trans-unit>
+			<trans-unit id="module.config.title">
+				<source>Theme Settings: %s</source>
+			</trans-unit>
+			<trans-unit id="module.config.pageWidth">
+				<source>Page Width</source>
+			</trans-unit>
+			<trans-unit id="module.config.pageWidth.default">
+				<source>Default (Boxed)</source>
+			</trans-unit>
+			<trans-unit id="module.config.pageWidth.fullWidth">
+				<source>Full Width</source>
+			</trans-unit>
+			<trans-unit id="module.config.pageWidth.boxed">
+				<source>Boxed</source>
+			</trans-unit>
+			<trans-unit id="module.config.header">
+				<source>Header Settings</source>
+			</trans-unit>
+			<trans-unit id="module.config.headerDisplay">
+				<source>Header Display</source>
+			</trans-unit>
+			<trans-unit id="module.config.headerDisplay.navigation">
+				<source>Navigation</source>
+			</trans-unit>
+			<trans-unit id="module.config.headerDisplay.ads">
+				<source>Ads</source>
+			</trans-unit>
+			<trans-unit id="module.config.sidebar.hide">
+				<source>Hide</source>
+			</trans-unit>
+			<trans-unit id="module.config.save">
+				<source>Save Configuration</source>
+			</trans-unit>
+			<trans-unit id="module.config.debug.dbContent">
+				<source>Database Content (JSON):</source>
 			</trans-unit>
 		</body>
 	</file>

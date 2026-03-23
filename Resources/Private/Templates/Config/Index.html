@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <f:if condition="{pageUid} > 0">
+        <f:then>
+            <h1 class="t3-headline">
+                <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.title" arguments="{0: currentPage.title}" />
+                <small>[ID: {pageUid}]</small>
+            </h1>
+
+            <f:form action="save" name="settings" arguments="{id: pageUid}">
+                <f:form.hidden name="uid" value="{pageUid}" />
+
+                <div class="t3-card">
+                    <div class="t3-card-header">Page Width</div>
+                    <div class="t3-card-body">
+                        <label class="form-label">Width</label>
+                        <f:form.select
+                            name="settings[pageFullWidth]"
+                            class="t3-input"
+                            value="{conf.pageFullWidth}"
+                            options="{
+                                empty: 'Default',
+                                yes: 'Full Width',
+                                no: 'Boxed'
+                            }"
+                        />
+                    </div>
+                </div>
+
+                <div class="t3-card">
+                    <div class="t3-card-header">Header</div>
+                    <div class="t3-card-body">
+                        <label class="form-label">Display</label>
+                        <f:form.select
+                            name="settings[headerDisplay]"
+                            class="t3-input"
+                            value="{conf.headerDisplay}"
+                            options="{
+                                empty: 'Default',
+                                shownav: 'Navigation',
+                                showads: 'Ads',
+                                hide: 'Hide'
+                            }"
+                        />
+                    </div>
+                </div>
+
+                <f:form.submit value="Save Configuration" class="t3-btn-primary" />
+            </f:form>
+        </f:then>
+
+        <f:else>
+            <div class="t3-card" style="border-left:4px solid #ff8700;">
+                <div class="t3-card-body">
+                    <h3 style="color:#ff8700;">No Page Selected</h3>
+                    <p>Please select a page in the page tree to configure its theme settings.</p>
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

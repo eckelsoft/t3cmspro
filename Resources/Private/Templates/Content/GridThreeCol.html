@@ -1,0 +1,46 @@
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en"
+     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+     xmlns:flux="http://typo3.org/ns/FluidTYPO3/Flux/ViewHelpers"
+     xmlns:tp="http://typo3.org/ns/Eckelsoft/T3cmspro/ViewHelpers">
+
+    <f:layout name="Content" />
+
+    <f:section name="Configuration">
+        <flux:form id="gridThreeCol" options="{group: 'Layout-Elements'}" label="3 Spalten Grid">
+            <flux:form.sheet name="layout" label="Layout">
+                <flux:field.input name="settings.rowClass" label="Zusätzliche Wrapper-Klassen" />
+            </flux:form.sheet>
+            <flux:grid>
+                <flux:grid.row>
+                    <flux:grid.column name="left" label="Links" colPos="0" />
+                    <flux:grid.column name="middle" label="Mitte" colPos="1" />
+                    <flux:grid.column name="right" label="Rechts" colPos="2" />
+                </flux:grid.row>
+            </flux:grid>
+        </flux:form>
+    </f:section>
+
+    <f:section name="Main">
+        <tp:includeStyle name="fe-native-grid-styles">
+.native-grid-row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.native-grid-col { flex: 1 1 100%; }
+.native-grid-row.cols-3 > .native-grid-col { flex: 1 1 calc(33.333% - 1rem); min-width: 250px; }
+@media (max-width: 768px) {
+    .native-grid-row { gap: 1rem; }
+    .native-grid-col { flex: 1 1 100% !important; min-width: 100% !important; }
+}
+        </tp:includeStyle>
+
+        <div class="native-grid-row cols-3 {settings.rowClass}">
+            <div class="native-grid-col">
+                <flux:content.render area="left" />
+            </div>
+            <div class="native-grid-col">
+                <flux:content.render area="middle" />
+            </div>
+            <div class="native-grid-col">
+                <flux:content.render area="right" />
+            </div>
+        </div>
+    </f:section>
+</div>
