@@ -13,49 +13,134 @@
                 <f:form.hidden name="uid" value="{pageUid}" />
 
                 <div class="t3-card">
-                    <div class="t3-card-header">Page Width</div>
+                    <div class="t3-card-header">
+                        <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth" />
+                    </div>
                     <div class="t3-card-body">
-                        <label class="form-label">Width</label>
+                        <label class="form-label">
+                            <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth" />
+                        </label>
                         <f:form.select
                             name="settings[pageFullWidth]"
                             class="t3-input"
                             value="{conf.pageFullWidth}"
                             options="{
-                                empty: 'Default',
-                                yes: 'Full Width',
-                                no: 'Boxed'
+                                empty: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.default\')}',
+                                yes: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.fullWidth\')}',
+                                no: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.boxed\')}'
                             }"
                         />
                     </div>
                 </div>
 
                 <div class="t3-card">
-                    <div class="t3-card-header">Header</div>
+                    <div class="t3-card-header">
+                        <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.header" />
+                    </div>
                     <div class="t3-card-body">
-                        <label class="form-label">Display</label>
+                        <label class="form-label">
+                            <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerDisplay" />
+                        </label>
                         <f:form.select
                             name="settings[headerDisplay]"
                             class="t3-input"
                             value="{conf.headerDisplay}"
                             options="{
-                                empty: 'Default',
-                                shownav: 'Navigation',
-                                showads: 'Ads',
-                                hide: 'Hide'
+                                empty: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.default\')}',
+                                shownav: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerDisplay.navigation\')}',
+                                showads: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerDisplay.ads\')}',
+                                hide: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.sidebar.hide\')}'
                             }"
                         />
+
+                        <label class="form-label">
+                            <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerFullWidth" />
+                        </label>
+                        <f:form.select
+                            name="settings[headerFullWidth]"
+                            class="t3-input"
+                            value="{conf.headerFullWidth}"
+                            options="{
+                                empty: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.default\')}',
+                                nocontainer: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerFullWidth.full\')}',
+                                container: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerFullWidth.boxed\')}',
+                                onlybg: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerFullWidth.onlyBg\')}'
+                            }"
+                        />
+
+                        <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerBgColor" /></label>
+                        <f:form.textfield name="settings[headerBgColor]" value="{conf.headerBgColor}" class="t3-input" />
+
+                        <label class="form-label">Farbverlauf-Anpassung (Header)</label>
+                        <f:form.textfield type="number" step="0.01" name="settings[headerBgColorGradAdjust]" value="{conf.headerBgColorGradAdjust}" class="t3-input" />
+
+                        <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerTextColor" /></label>
+                        <f:form.textfield name="settings[headerTextColor]" value="{conf.headerTextColor}" class="t3-input" />
+
+                        <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerStyle" /></label>
+                        <f:form.select name="settings[headerStyle]" class="t3-input" value="{conf.headerStyle}"
+                            options="{empty: 'Default', 1: 'Style 1', 2: 'Style 2'}" />
+
+                        <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.headerAdsCode" /></label>
+                        <f:form.textarea name="settings[headerAdsCode]" value="{conf.headerAdsCode}" class="t3-input" rows="3" />
+
+                        <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.logo" /></label>
+                        <f:form.textfield name="settings[logo]" value="{conf.logo}" class="t3-input" />
                     </div>
                 </div>
 
-                <f:form.submit value="Save Configuration" class="t3-btn-primary" />
+                <div class="t3-card">
+                    <div class="t3-card-header"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.sidebars" /></div>
+                    <div class="t3-card-body" style="display:flex; gap:30px;">
+                        <div style="flex:1;">
+                            <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.sidebar.left" /></label>
+                            <f:form.select name="settings[sidebarLeft]" class="t3-input" value="{conf.sidebarLeft}"
+                                options="{empty: 'Default', show: 'Show', hide: 'Hide'}" />
+                        </div>
+                        <div style="flex:1;">
+                            <label class="form-label"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.sidebar.right" /></label>
+                            <f:form.select name="settings[sidebarRight]" class="t3-input" value="{conf.sidebarRight}"
+                                options="{empty: 'Default', show: 'Show', hide: 'Hide'}" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="t3-card">
+                    <div class="t3-card-header"><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.footer" /></div>
+                    <div class="t3-card-body">
+                         <label class="form-label">Display</label>
+                         <f:form.select name="settings[footerDisplay]" value="{conf.footerDisplay}" options="{empty: 'Default', show: 'Show', hide: 'Hide'}" class="t3-input" />
+                         
+                         <label class="form-label">Full Width</label>
+                         <f:form.select name="settings[footerFullWidth]" value="{conf.footerFullWidth}"
+                            options="{empty: 'Default', nocontainer: 'Full', container: 'Boxed', onlybg: 'Only BG'}" class="t3-input" />
+
+                         <label class="form-label">Background Color</label>
+                         <f:form.textfield name="settings[footerBgColor]" value="{conf.footerBgColor}" class="t3-input" />
+                         
+                         <label class="form-label">Footer Col 1-4 (colPos)</label>
+                         <div style="display:flex; gap:10px;">
+                             <f:form.textfield name="settings[footerColPos1]" value="{conf.footerColPos1}" class="t3-input" />
+                             <f:form.textfield name="settings[footerColPos2]" value="{conf.footerColPos2}" class="t3-input" />
+                             <f:form.textfield name="settings[footerColPos3]" value="{conf.footerColPos3}" class="t3-input" />
+                             <f:form.textfield name="settings[footerColPos4]" value="{conf.footerColPos4}" class="t3-input" />
+                         </div>
+                    </div>
+                </div>
+
+                <f:form.submit value="{f:translate(key:'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.save')}" class="t3-btn-primary" />
+
+                <div class="debug-box">
+                    <small><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.debug.dbContent" /></small>
+                    <pre>{currentPage.t3themes_conf}</pre>
+                </div>
             </f:form>
         </f:then>
-
         <f:else>
             <div class="t3-card" style="border-left:4px solid #ff8700;">
                 <div class="t3-card-body">
-                    <h3 style="color:#ff8700;">No Page Selected</h3>
-                    <p>Please select a page in the page tree to configure its theme settings.</p>
+                    <h3><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.noPageActive.title" /></h3>
+                    <p><f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.noPageActive.description" /></p>
                 </div>
             </div>
         </f:else>

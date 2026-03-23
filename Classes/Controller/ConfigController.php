@@ -29,8 +29,9 @@ class ConfigController extends ActionController
     public function saveAction(): ResponseInterface
     {
         $args = $this->request->getArguments();
-        $uid = (int)($args['uid'] ?? 0);
+        $uid = (int)($args['uid'] ?? $args['id'] ?? 0);
         $settings = $args['settings'] ?? [];
+        
         if ($uid > 0) {
             $jsonValue = !empty($settings) ? json_encode($settings) : '';
             $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('pages');
@@ -39,6 +40,7 @@ class ConfigController extends ActionController
                 ->set('t3themes_conf', $jsonValue)
                 ->executeStatement();
         }
+        
         return $this->redirect('index', null, null, ['id' => $uid]);
     }
 }
