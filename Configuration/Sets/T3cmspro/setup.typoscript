@@ -1,0 +1,52 @@
+# Deine bestehenden Libs laden
+@import 'EXT:t3cmspro/Configuration/TypoScript/100_lib.md5.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/110_lib.dynamicContent.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/200_content.typoscript'
+
+# Define breadcrumb
+lib.breadcrumb = HMENU
+lib.breadcrumb {
+    special = rootline
+    special.range = 1|-1
+    includeNotInMenu = 1
+    wrap = <ul class="breadcrumb-list">|</ul>
+    1 = TMENU
+    1 {
+        NO {
+            linkWrap = <li class="breadcrumb-item">|&nbsp;>&nbsp;</li>
+            ATagBeforeWrap = 0
+            ATagParams = title="{field:title}" class="breadcrumb-link"
+        }
+        CUR = TMENU
+        CUR {
+            linkWrap = <li class="breadcrumb-item active"><span class="breadcrumb-current-item">|</span>&nbsp;&nbsp;</li>
+            ATagBeforeWrap = 1
+            doNotLinkIt = 1
+        }
+    }
+}
+
+page = PAGE
+page.5.stdWrap.wrap = <div style="display:none;"> | </div>
+page {
+    10 = FLUIDTEMPLATE
+    10 {
+        templateName = Default
+        templateRootPaths.10 = EXT:t3cmspro/Resources/Private/Templates/Page/
+        layoutRootPaths.10 = EXT:t3cmspro/Resources/Private/Layouts/
+        
+        dataProcessing {
+            10 = Eckelsoft\T3cmspro\DataProcessing\ThemeConfigProcessor
+            10 {
+                as = theme
+                cache = 0
+            }
+            20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            20 {
+                as = mainMenu
+                levels = 6
+                titleField = nav_title // description // title
+            }
+        }
+    }    
+}

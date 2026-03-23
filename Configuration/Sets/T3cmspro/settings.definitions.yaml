@@ -1,0 +1,24 @@
+settings:
+  t3cms.frontend.mainMenuEntryLevel:
+    type: int
+    label: 'Main Menu Entry Level'
+    category: 'T3cms Pro'
+    default: 0
+
+  t3cms.frontend.mainMenuLevels:
+    type: int
+    label: 'Main Menu Levels'
+    category: 'T3cms Pro'
+    default: 6
+
+  t3cms.frontend.containerClass:
+    type: text
+    label: 'CSS Klasse für Container (Standard)'
+    category: 'T3cms Pro'
+    default: 'container'
+
+  t3cms.frontend.containerFluidClass:
+    type: text
+    label: 'CSS Klasse für Container (Fluid)'
+    category: 'T3cms Pro'
+    default: 'container-fluid'

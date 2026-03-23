@@ -1,0 +1,6 @@
+t3cms:
+  frontend:
+    mainMenuEntryLevel: 0
+    mainMenuLevels: 6
+    containerClass: 'container'
+    containerFluidClass: 'container-fluid'

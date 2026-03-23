@@ -1,0 +1,25 @@
+mod.web_layout.BackendLayouts {
+    t3cmsproLayout {
+        title = T3CMS Pro Layout
+        description = Main content with sidebars and footer columns
+        icon = EXT:t3cmspro/Resources/Public/Icons/backend_layout.svg
+
+        config {
+            backend_layout {
+                colCount = 1
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                identifier = main
+                                name = Main Content
+                                colPos = 0
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
