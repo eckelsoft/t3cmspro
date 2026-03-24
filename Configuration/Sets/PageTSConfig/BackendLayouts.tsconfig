@@ -1,20 +1,57 @@
 mod.web_layout.BackendLayouts {
-    t3cmsproLayout {
-        title = T3CMS Pro Layout
+    t3cmspro {
+        title = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.t3cmspro_default
         description = Main content with sidebars and footer columns
         icon = EXT:t3cmspro/Resources/Public/Icons/backend_layout.svg
 
         config {
             backend_layout {
-                colCount = 1
-                rowCount = 1
+                colCount = 4
+                rowCount = 2
+
                 rows {
                     1 {
                         columns {
                             1 {
+                                identifier = sidebarLeft
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.sidebar_left
+                                colPos = 1
+                            }
+                            2 {
                                 identifier = main
-                                name = Main Content
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.main_content
                                 colPos = 0
+                                colspan = 2
+                            }
+                            4 {
+                                identifier = sidebarRight
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.sidebar_right
+                                colPos = 2
+                            }
+                        }
+                    }
+
+                    2 {
+                        columns {
+                            1 {
+                                identifier = footer1
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.footer_1
+                                colPos = 10
+                            }
+                            2 {
+                                identifier = footer2
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.footer_2
+                                colPos = 11
+                            }
+                            3 {
+                                identifier = footer3
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.footer_3
+                                colPos = 12
+                            }
+                            4 {
+                                identifier = footer4
+                                name = LLL:EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf:backend_layout.footer_4
+                                colPos = 13
                             }
                         }
                     }
@@ -23,3 +60,5 @@ mod.web_layout.BackendLayouts {
         }
     }
 }
+
+

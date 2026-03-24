@@ -1,0 +1,22 @@
+# Define breadcrumb
+lib.breadcrumb = HMENU
+lib.breadcrumb {
+    special = rootline
+    special.range = 1|-1
+    includeNotInMenu = 1
+    wrap = <ul class="breadcrumb-list">|</ul>
+    1 = TMENU
+    1 {
+        NO {
+            linkWrap = <li class="breadcrumb-item">|&nbsp;>&nbsp;</li>
+            ATagBeforeWrap = 0
+            ATagParams = title="{field:title}" class="breadcrumb-link"
+        }
+        CUR = TMENU
+        CUR {
+            linkWrap = <li class="breadcrumb-item active"><span class="breadcrumb-current-item">|</span>&nbsp;&nbsp;</li>
+            ATagBeforeWrap = 1
+            doNotLinkIt = 1
+        }
+    }
+}

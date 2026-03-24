@@ -1,4 +1,6 @@
 name: t3cmspro/site-package
+
 label: 'T3cms Pro Configuration'
 dependencies:
   - typo3/fluid-styled-content
+

@@ -1,0 +1,3 @@
+lib.md5 = TEXT
+lib.md5.data = date:U
+lib.md5.stdWrap.hash = md5

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:t3cmspro/Resources/Private/Language/locallang.xlf" date="2024-01-01T12:00:00Z" product-name="t3cmspro">
+        <header/>
+        <body>
+            <trans-unit id="frontend.message.success" resname="frontend.message.success">
+                <source>t3cmspro: Installation successful!</source>
+            </trans-unit>
+            <trans-unit id="frontend.message.noThemeActive" resname="frontend.message.noThemeActive">
+                <source>Status: No website theme has been activated yet that overrides the default templates.</source>
+            </trans-unit>
+            <trans-unit id="frontend.debug.currentThemeVariable" resname="frontend.debug.currentThemeVariable">
+                <source>Current "themes" Variable (Merged)</source>
+            </trans-unit>
+            <trans-unit id="frontend.debug.description" resname="frontend.debug.description">
+                <source>Theme settings can be configured in the dedicated backend module.</source>
+            </trans-unit>
+            <trans-unit id="frontend.debug.settingKey" resname="frontend.debug.settingKey">
+                <source>Setting (Key)</source>
+            </trans-unit>
+            <trans-unit id="frontend.debug.settingValue" resname="frontend.debug.settingValue">
+                <source>Value (Value)</source>
+            </trans-unit>
+            <trans-unit id="frontend.debug.noConfigData" resname="frontend.debug.noConfigData">
+                <source>No configuration data found in the page tree.</source>
+            </trans-unit>
+            <trans-unit id="frontend.poweredBy" resname="frontend.poweredBy">
+                <source>Provider: Eckelsoft\T3cmsPro | TYPO3 v13</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

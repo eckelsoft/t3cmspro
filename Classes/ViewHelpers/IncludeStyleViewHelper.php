@@ -19,7 +19,9 @@ class IncludeStyleViewHelper extends AbstractViewHelper
     {
         $name = (string)$this->arguments['name'];
         $css = (string)($this->arguments['css'] ?: $this->renderChildren());
+
         if (!empty($css)) {
+            /** @var PageRenderer $pageRenderer */
             $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
             $pageRenderer->addCssInlineBlock($name, $css);
         }

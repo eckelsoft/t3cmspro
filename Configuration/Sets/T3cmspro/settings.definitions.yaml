@@ -11,6 +11,18 @@ settings:
     category: 'T3cms Pro'
     default: 6
 
+  t3cms.frontend.sidebarMenuEntryLevel:
+    type: int
+    label: 'Sidebar Menu Entry Level'
+    category: 'T3cms Pro'
+    default: 0
+
+  t3cms.frontend.sidebarMenuLevels:
+    type: int
+    label: 'Sidebar Menu Levels'
+    category: 'T3cms Pro'
+    default: 99
+
   t3cms.frontend.containerClass:
     type: text
     label: 'CSS Klasse für Container (Standard)'

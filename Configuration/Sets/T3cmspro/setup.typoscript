@@ -1,27 +1,8 @@
-@import 'EXT:t3cmspro/Configuration/TypoScript/setup.typoscript'
-
-# Define breadcrumb
-lib.breadcrumb = HMENU
-lib.breadcrumb {
-    special = rootline
-    special.range = 0|-1
-    includeNotInMenu = 1
-    wrap = <ul class="breadcrumb-list">|</ul>
-    1 = TMENU
-    1 {
-        NO {
-            linkWrap = <li class="breadcrumb-item">|&nbsp;>&nbsp;</li>
-            ATagBeforeWrap = 0
-            ATagParams = title="{field:title}" class="breadcrumb-link"
-        }
-        CUR = TMENU
-        CUR {
-            linkWrap = <li class="breadcrumb-item active"><span class="breadcrumb-current-item">|</span>&nbsp;&nbsp;</li>
-            ATagBeforeWrap = 1
-            doNotLinkIt = 1
-        }
-    }
-}
+# Import modular TypoScript
+@import 'EXT:t3cmspro/Configuration/TypoScript/100_lib.md5.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/110_lib.dynamicContent.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/200_content.typoscript'
+@import 'EXT:t3cmspro/Configuration/TypoScript/300_breadcrumb.typoscript'
 
 page = PAGE
 page.5.stdWrap.wrap = <div style="display:none;"> | </div>
@@ -31,7 +12,16 @@ page {
         templateName = Default
         templateRootPaths.10 = EXT:t3cmspro/Resources/Private/Templates/Page/
         layoutRootPaths.10 = EXT:t3cmspro/Resources/Private/Layouts/
+        partialRootPaths.10 = EXT:t3cmspro/Resources/Private/Partials/
         
+        settings {
+            localization {
+                languageFiles {
+                    default = EXT:t3cmspro/Resources/Private/Language/locallang.xlf
+                }
+            }
+        }
+
         dataProcessing {
             10 = Eckelsoft\T3cmspro\DataProcessing\ThemeConfigProcessor
             10 {
@@ -40,10 +30,47 @@ page {
             }
             20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
             20 {
+                entryLevel = {$t3cms.frontend.mainMenuEntryLevel}
+                levels = {$t3cms.frontend.mainMenuLevels}
                 as = mainMenu
-                levels = 6
+                includeSpacer = 1
                 titleField = nav_title // description // title
+            }
+            30 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            30 {
+                entryLevel = {$t3cms.frontend.sidebarMenuEntryLevel}
+                levels = {$t3cms.frontend.sidebarMenuLevels}
+                expandAll = 1
+                as = sidebarMenu
+                titleField = nav_title // description // title
+            }
+            40 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            40 {
+                special = rootline
+                special.range = 1|-1
+                includeNotInMenu = 1
+                as = breadcrumb
+                titleField = nav_title // title
+                cache = 0
             }
         }
     }    
 }
+
+plugin.tx_flux {
+    view {
+        templateRootPaths {
+            10 = EXT:t3cmspro/Resources/Private/Templates/
+        }
+        partialRootPaths {
+            10 = EXT:t3cmspro/Resources/Private/Partials/
+        }
+        layoutRootPaths {
+            10 = EXT:t3cmspro/Resources/Private/Layouts/
+        }
+    }
+}
+
+
+
+

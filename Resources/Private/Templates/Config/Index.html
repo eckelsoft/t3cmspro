@@ -16,16 +16,26 @@
                         <f:translate key="LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth" />
                     </div>
                     <div class="t3-card-body">
-                        <f:form.select
-                            name="settings[pageFullWidth]"
-                            class="t3-input"
-                            value="{conf.pageFullWidth}"
-                            options="{
-                                empty: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.default\')}',
-                                yes: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.fullWidth\')}',
-                                no: '{f:translate(key:\'LLL:EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf:module.config.pageWidth.boxed\')}'
-                            }"
-                        />
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <label class="form-label">Main Container Width</label>
+                                <f:form.select
+                                    name="settings[pageFullWidth]"
+                                    class="t3-input"
+                                    value="{conf.pageFullWidth}"
+                                    options="{
+                                        empty: 'Default',
+                                        yes: 'Full Width',
+                                        no: 'Boxed',
+                                        onlybg: 'BG Full / Content Boxed'
+                                    }"
+                                />
+                            </div>
+                            <div>
+                                <label class="form-label">Content Area BG Color</label>
+                                <f:form.textfield name="settings[contentBgColor]" value="{conf.contentBgColor}" class="t3-input" placeholder="#ffffff" />
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -82,7 +92,7 @@
                  <div class="t3-card" style="margin-bottom: 20px;">
                     <div class="t3-card-header">Footer</div>
                     <div class="t3-card-body">
-                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 10px;">
+                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                             <div>
                                 <label class="form-label">Display</label>
                                 <f:form.select name="settings[footerDisplay]" value="{conf.footerDisplay}" options="{empty: 'Default', show: 'Show', hide: 'Hide'}" class="t3-input" />
@@ -90,6 +100,14 @@
                             <div>
                                 <label class="form-label">Full Width</label>
                                 <f:form.select name="settings[footerFullWidth]" value="{conf.footerFullWidth}" options="{empty: 'Default', nocontainer: 'Full', container: 'Boxed', onlybg: 'Only BG'}" class="t3-input" />
+                            </div>
+                            <div>
+                                <label class="form-label">Footer BG Color</label>
+                                <f:form.textfield name="settings[footerBgColor]" value="{conf.footerBgColor}" class="t3-input" placeholder="#000000" />
+                            </div>
+                            <div>
+                                <label class="form-label">Footer Text Color</label>
+                                <f:form.textfield name="settings[footerTextColor]" value="{conf.footerTextColor}" class="t3-input" placeholder="#ffffff" />
                             </div>
                          </div>
                          <label class="form-label">Footer Columns (colPos 1-4)</label>
@@ -101,6 +119,7 @@
                          </div>
                     </div>
                 </div>
+
 
                 <f:form.submit value="Save" class="t3-btn-primary" />
             </f:form>

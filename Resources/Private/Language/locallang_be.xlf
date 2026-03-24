@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:t3cmspro/Resources/Private/Language/locallang_be.xlf" date="2026-01-21T12:00:00Z" product-name="t3cmspro">
+        <header/>
+        <body>
+            <trans-unit id="backend_layout.t3cmspro_default" resname="backend_layout.t3cmspro_default">
+                <source>T3cms Pro Default</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.main_content" resname="backend_layout.main_content">
+                <source>Main Content</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.sidebar_left" resname="backend_layout.sidebar_left">
+                <source>Sidebar Left</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.sidebar_right" resname="backend_layout.sidebar_right">
+                <source>Sidebar Right</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.footer_1" resname="backend_layout.footer_1">
+                <source>Footer Column 1</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.footer_2" resname="backend_layout.footer_2">
+                <source>Footer Column 2</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.footer_3" resname="backend_layout.footer_3">
+                <source>Footer Column 3</source>
+            </trans-unit>
+            <trans-unit id="backend_layout.footer_4" resname="backend_layout.footer_4">
+                <source>Footer Column 4</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

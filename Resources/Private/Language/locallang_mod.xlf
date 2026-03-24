@@ -1,49 +1,140 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2024-03-23T20:00:00Z" product-name="t3cmspro">
-		<header/>
-		<body>
-			<trans-unit id="mlang_tabs_tab"><source>T3cmspro</source></trans-unit>
-			<trans-unit id="mlang_labels_tabdescr"><source>Theme Configuration Settings</source></trans-unit>
-			<trans-unit id="module.config.title"><source>Theme Settings for: %s</source></trans-unit>
-			<trans-unit id="module.config.pageWidth"><source>Page Width</source></trans-unit>
-			<trans-unit id="module.config.pageWidth.default"><source>Default</source></trans-unit>
-			<trans-unit id="module.config.pageWidth.fullWidth"><source>Full Width</source></trans-unit>
-			<trans-unit id="module.config.pageWidth.boxed"><source>Boxed</source></trans-unit>
-			<trans-unit id="module.config.header"><source>Header Settings</source></trans-unit>
-			<trans-unit id="module.config.headerDisplay"><source>Header Display</source></trans-unit>
-			<trans-unit id="module.config.headerDisplay.navigation"><source>Navigation</source></trans-unit>
-			<trans-unit id="module.config.headerDisplay.ads"><source>Ads</source></trans-unit>
-			<trans-unit id="module.config.headerFullWidth"><source>Header Full Width</source></trans-unit>
-			<trans-unit id="module.config.headerFullWidth.full"><source>Full</source></trans-unit>
-			<trans-unit id="module.config.headerFullWidth.boxed"><source>Boxed</source></trans-unit>
-			<trans-unit id="module.config.headerFullWidth.onlyBg"><source>Only Background</source></trans-unit>
-			<trans-unit id="module.config.headerBgColor"><source>Header Bg Color</source></trans-unit>
-			<trans-unit id="module.config.headerTextColor"><source>Header Text Color</source></trans-unit>
-			<trans-unit id="module.config.headerStyle"><source>Header Style</source></trans-unit>
-			<trans-unit id="module.config.headerStyle.style1"><source>Style 1</source></trans-unit>
-			<trans-unit id="module.config.headerStyle.style2"><source>Style 2</source></trans-unit>
-			<trans-unit id="module.config.headerAdsCode"><source>Header Ads Code</source></trans-unit>
-			<trans-unit id="module.config.logo"><source>Logo</source></trans-unit>
-			<trans-unit id="module.config.featureImage"><source>Feature Image</source></trans-unit>
-			<trans-unit id="module.config.sidebars"><source>Sidebars</source></trans-unit>
-			<trans-unit id="module.config.sidebar.left"><source>Left Sidebar</source></trans-unit>
-			<trans-unit id="module.config.sidebar.right"><source>Right Sidebar</source></trans-unit>
-			<trans-unit id="module.config.sidebar.show"><source>Show</source></trans-unit>
-			<trans-unit id="module.config.sidebar.hide"><source>Hide</source></trans-unit>
-			<trans-unit id="module.config.footer"><source>Footer Settings</source></trans-unit>
-			<trans-unit id="module.config.footerDisplay"><source>Footer Display</source></trans-unit>
-			<trans-unit id="module.config.footerFullWidth"><source>Footer Full Width</source></trans-unit>
-			<trans-unit id="module.config.footerBgColor"><source>Footer Bg Color</source></trans-unit>
-			<trans-unit id="module.config.footerTextColor"><source>Footer Text Color</source></trans-unit>
-			<trans-unit id="module.config.footerColPos1"><source>Footer Col 1</source></trans-unit>
-			<trans-unit id="module.config.footerColPos2"><source>Footer Col 2</source></trans-unit>
-			<trans-unit id="module.config.footerColPos3"><source>Footer Col 3</source></trans-unit>
-			<trans-unit id="module.config.footerColPos4"><source>Footer Col 4</source></trans-unit>
-			<trans-unit id="module.config.save"><source>Save</source></trans-unit>
-			<trans-unit id="module.config.debug.dbContent"><source>Debug DB Content:</source></trans-unit>
-			<trans-unit id="module.config.noPageActive.title"><source>No Page Active</source></trans-unit>
-			<trans-unit id="module.config.noPageActive.description"><source>Please select a page.</source></trans-unit>
-		</body>
-	</file>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:t3cmspro/Resources/Private/Language/locallang_mod.xlf" date="2024-01-01T12:00:00Z" product-name="t3cmspro">
+        <header/>
+        <body>
+            <trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
+                <source>T3cms Pro</source>
+            </trans-unit>
+            <trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
+                <source>Central management of T3cms Pro Themes and Settings. Configure theme settings for each page in this backend module.</source>
+            </trans-unit>
+            <trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
+                <source>T3cms Pro</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.title" resname="module.config.title">
+                <source>Configuration: %s</source>
+            </trans-unit>
+            <trans-unit id="module.config.pageWidth" resname="module.config.pageWidth">
+                <source>Page Width (Container)</source>
+            </trans-unit>
+            <trans-unit id="module.config.pageWidth.default" resname="module.config.pageWidth.default">
+                <source>Default (Inherit)</source>
+            </trans-unit>
+            <trans-unit id="module.config.pageWidth.fullWidth" resname="module.config.pageWidth.fullWidth">
+                <source>100% Width (Full Width)</source>
+            </trans-unit>
+            <trans-unit id="module.config.pageWidth.boxed" resname="module.config.pageWidth.boxed">
+                <source>Limited Width (Boxed)</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.header" resname="module.config.header">
+                <source>Header</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerDisplay" resname="module.config.headerDisplay">
+                <source>Header Display</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerDisplay.navigation" resname="module.config.headerDisplay.navigation">
+                <source>Navigation</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerDisplay.ads" resname="module.config.headerDisplay.ads">
+                <source>Ads</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerFullWidth" resname="module.config.headerFullWidth">
+                <source>Header Full Width</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerFullWidth.full" resname="module.config.headerFullWidth.full">
+                <source>Full Width</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerFullWidth.boxed" resname="module.config.headerFullWidth.boxed">
+                <source>Boxed</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerFullWidth.onlyBg" resname="module.config.headerFullWidth.onlyBg">
+                <source>Only background full width</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerBgColor" resname="module.config.headerBgColor">
+                <source>Header background color</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerTextColor" resname="module.config.headerTextColor">
+                <source>Header text color</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerStyle" resname="module.config.headerStyle">
+                <source>Header Style</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerStyle.style1" resname="module.config.headerStyle.style1">
+                <source>Style 1</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerStyle.style2" resname="module.config.headerStyle.style2">
+                <source>Style 2</source>
+            </trans-unit>
+            <trans-unit id="module.config.headerAdsCode" resname="module.config.headerAdsCode">
+                <source>Header Ads Code</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.sidebars" resname="module.config.sidebars">
+                <source>Sidebars</source>
+            </trans-unit>
+            <trans-unit id="module.config.sidebar.left" resname="module.config.sidebar.left">
+                <source>Left Sidebar</source>
+            </trans-unit>
+            <trans-unit id="module.config.sidebar.right" resname="module.config.sidebar.right">
+                <source>Right Sidebar</source>
+            </trans-unit>
+            <trans-unit id="module.config.sidebar.show" resname="module.config.sidebar.show">
+                <source>Show</source>
+            </trans-unit>
+            <trans-unit id="module.config.sidebar.hide" resname="module.config.sidebar.hide">
+                <source>Hide</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.footer" resname="module.config.footer">
+                <source>Footer</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerDisplay" resname="module.config.footerDisplay">
+                <source>Footer Display</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerFullWidth" resname="module.config.footerFullWidth">
+                <source>Footer Full Width</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerBgColor" resname="module.config.footerBgColor">
+                <source>Footer background color</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerTextColor" resname="module.config.footerTextColor">
+                <source>Footer text color</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerColPos1" resname="module.config.footerColPos1">
+                <source>Footer column 1 content (colPos)</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerColPos2" resname="module.config.footerColPos2">
+                <source>Footer column 2 content (colPos)</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerColPos3" resname="module.config.footerColPos3">
+                <source>Footer column 3 content (colPos)</source>
+            </trans-unit>
+            <trans-unit id="module.config.footerColPos4" resname="module.config.footerColPos4">
+                <source>Footer column 4 content (colPos)</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.logo" resname="module.config.logo">
+                <source>Logo URL (Internal or External)</source>
+            </trans-unit>
+            <trans-unit id="module.config.featureImage" resname="module.config.featureImage">
+                <source>Feature Image URL (Internal or External)</source>
+            </trans-unit>
+
+            <trans-unit id="module.config.save" resname="module.config.save">
+                <source>Save Configuration</source>
+            </trans-unit>
+            <trans-unit id="module.config.debug.dbContent" resname="module.config.debug.dbContent">
+                <source>Database Content (JSON):</source>
+            </trans-unit>
+            <trans-unit id="module.config.noPageActive.title" resname="module.config.noPageActive.title">
+                <source>No page active</source>
+            </trans-unit>
+            <trans-unit id="module.config.noPageActive.description" resname="module.config.noPageActive.description">
+                <source>Please select a page in the page tree to edit the theme settings.</source>
+            </trans-unit>
+        </body>
+    </file>
 </xliff>

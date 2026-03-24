@@ -1,62 +1,109 @@
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en"
-     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-     xmlns:flux="http://typo3.org/ns/FluidTYPO3/Flux/ViewHelpers"
-     xmlns:tp="http://typo3.org/ns/Eckelsoft/T3cmspro/ViewHelpers">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:flux="http://typo3.org/ns/FluidTYPO3/Flux/ViewHelpers"
+    xmlns:tp="http://typo3.org/ns/Eckelsoft/T3cmspro/ViewHelpers">
+
 
     <f:layout name="Content" />
 
+    <!-- ================= CONFIGURATION ================= -->
     <f:section name="Configuration">
         <flux:form id="gridTwoCol" options="{group: 'Layout-Elements'}" label="2 Spalten Grid">
+
             <flux:form.sheet name="layout" label="Layout">
-                <flux:field.select
-                    name="settings.ratio"
-                    label="Spalten-Verhältnis"
-                    default="50-50"
-                    items="{
+
+                <flux:field.select name="settings.ratio" label="Spalten-Verhältnis" default="50-50" items="{
                         '50-50': '50% / 50%',
                         '66-33': '66% / 33%',
                         '33-66': '33% / 66%'
                     }" />
-                <flux:field.input
-                    name="settings.rowClass"
-                    label="Zusätzliche Wrapper-Klassen" />
+
+                <flux:field.input name="settings.rowClass" label="Zusätzliche Wrapper-Klassen" />
+
             </flux:form.sheet>
+
             <flux:grid>
                 <flux:grid.row>
                     <flux:grid.column name="left" label="Links" colPos="0" />
                     <flux:grid.column name="right" label="Rechts" colPos="1" />
                 </flux:grid.row>
             </flux:grid>
+
         </flux:form>
     </f:section>
 
+    <!-- ================= RENDERING ================= -->
     <f:section name="Main">
+
+        <!-- Inject Native Grid CSS -->
         <tp:includeStyle name="fe-native-grid-styles">
-.native-grid-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    align-items: flex-start;
-}
-.native-grid-col { flex: 1 1 100%; }
-.native-grid-row.cols-2.ratio-50-50 > .native-grid-col { flex: 1 1 calc(50% - 0.75rem); min-width: 300px; }
-.native-grid-row.cols-2.ratio-66-33 > .native-grid-col:first-child { flex: 1 1 calc(66.666% - 0.75rem); min-width: 400px; }
-.native-grid-row.cols-2.ratio-66-33 > .native-grid-col:last-child { flex: 1 1 calc(33.333% - 0.75rem); min-width: 250px; }
-.native-grid-row.cols-2.ratio-33-66 > .native-grid-col:first-child { flex: 1 1 calc(33.333% - 0.75rem); min-width: 250px; }
-.native-grid-row.cols-2.ratio-33-66 > .native-grid-col:last-child { flex: 1 1 calc(66.666% - 0.75rem); min-width: 400px; }
-@media (max-width: 768px) {
-    .native-grid-row { gap: 1rem; }
-    .native-grid-col { flex: 1 1 100% !important; min-width: 100% !important; }
-}
+            .native-grid-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-start;
+            }
+
+            .native-grid-col {
+            flex: 1 1 100%;
+            }
+
+            /* 2-Column: 50/50 Layout */
+            .native-grid-row.cols-2.ratio-50-50 > .native-grid-col {
+            flex: 1 1 calc(50% - 0.75rem);
+            min-width: 300px;
+            }
+
+            /* 2-Column: 66/33 Layout */
+            .native-grid-row.cols-2.ratio-66-33 > .native-grid-col:first-child {
+            flex: 1 1 calc(66.666% - 0.75rem);
+            min-width: 400px;
+            }
+
+            .native-grid-row.cols-2.ratio-66-33 > .native-grid-col:last-child {
+            flex: 1 1 calc(33.333% - 0.75rem);
+            min-width: 250px;
+            }
+
+            /* 2-Column: 33/66 Layout */
+            .native-grid-row.cols-2.ratio-33-66 > .native-grid-col:first-child {
+            flex: 1 1 calc(33.333% - 0.75rem);
+            min-width: 250px;
+            }
+
+            .native-grid-row.cols-2.ratio-33-66 > .native-grid-col:last-child {
+            flex: 1 1 calc(66.666% - 0.75rem);
+            min-width: 400px;
+            }
+
+            /* 3-Column: Equal Layout */
+            .native-grid-row.cols-3 > .native-grid-col {
+            flex: 1 1 calc(33.333% - 1rem);
+            min-width: 250px;
+            }
+
+            /* Mobile responsive */
+            @media (max-width: 768px) {
+            .native-grid-row {
+            gap: 1rem;
+            }
+
+            .native-grid-col {
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+            }
+            }
         </tp:includeStyle>
 
         <div class="native-grid-row cols-2 ratio-{settings.ratio} {settings.rowClass}">
+
             <div class="native-grid-col">
                 <flux:content.render area="left" />
             </div>
+
             <div class="native-grid-col">
                 <flux:content.render area="right" />
             </div>
+
         </div>
     </f:section>
 </div>

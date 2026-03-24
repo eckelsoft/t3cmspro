@@ -2,5 +2,7 @@ t3cms:
   frontend:
     mainMenuEntryLevel: 0
     mainMenuLevels: 6
+    sidebarMenuEntryLevel: 0
+    sidebarMenuLevels: 99
     containerClass: 'container'
     containerFluidClass: 'container-fluid'

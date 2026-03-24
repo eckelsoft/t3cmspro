@@ -1,0 +1,31 @@
+################################################
+#### DYNAMIC CONTENT LIB FOR USAGE IN FLUID ####
+################################################
+#
+#  Usage: <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '1'}" />
+#
+lib.dynamicContent = CONTENT
+lib.dynamicContent {
+    table = tt_content
+    select {
+        orderBy = sorting
+        where.data = field:colPos
+        where.intval = 1
+        where.wrap = colPos=|
+        pidInList = this
+    }
+}
+
+# slide is a TOP-LEVEL property of CONTENT, NOT inside select!
+lib.dynamicContentSlide = CONTENT
+lib.dynamicContentSlide {
+    table = tt_content
+    select {
+        orderBy = sorting
+        where.data = field:colPos
+        where.intval = 1
+        where.wrap = colPos=|
+        pidInList = this
+    }
+    slide = -1
+}
